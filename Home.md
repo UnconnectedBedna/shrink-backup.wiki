@@ -18,10 +18,10 @@ BUG_REPORT_URL="https://bugs.debian.org/"
 ```
 
 I have a network share mounted at `/mnt/backup` with a directory called `rpi4b8gb` so there is where I will put the img file.<br>
-I suspect I will make some installs on the system and I prefer to keep my cache files after updates so the size of my used files will increase Therefore I add 2GB of space, ie 2048MB.<br>
+I suspect I will make some installs on the system and I prefer to keep my cache files after updates so the size of my used files will increase. Therefore I add 2GB of space, ie 2048MB.<br>
 If I wanted to let the script decide a good size for the img file I would use the `-a` option.
 
-I also want to exclude a directory I have in my home, so I opt to use the exclude.txt to add that directory. Since I make use of the exclude.txt file the script will disable default exclude paths so I have to make sure I exclude everything unnecessary.<br>
+I also want to exclude a directory I have in my home, so I opt to use the exclude.txt to add that directory by using the `-t` option. Since I make use of the exclude.txt file the script will disable default exclude paths so I have to make sure I exclude everything unnecessary.<br>
 Then I have yet another directory, but this one I want to be created, but the contents should be excluded.
 
 I create the `exclude.txt` file inside the same directory as I have the script, in my case `/home/bedna/bin`<br>
@@ -66,7 +66,7 @@ $ ls -l bin/
 -rwxr--r-- 1 bedna bedna 37053 Jul 31 21:11 shrink-backup
 ```
 
-I want to read what is happening in more detail afterwards, because, why not? So I include the `-t` option that will create a log file inside the bin directory (the same directory as I have the script in).<br>
+I want to read what is happening in more detail afterwards, because, why not? So I include the `-l` option that will create a log file inside the bin directory (the same directory as I have the script in).<br>
 But I do NOT want to be bothered by silly questions like "are you sure you want to overwrite the file" and such if a file already exists so I also include the `-y` option. **BE CAREFUL WHEN USING THIS OPTION!**
 
 ```
@@ -326,7 +326,7 @@ $ ls -l excluded_directory_files/
 total 0
 ```
 
-Everything seems to be ok so I do some changes so I want to do an update of my img.<br>
+Everything seems to be ok, so I do some changes on the os so I want to do an update of my img. I achieve this by using the `-U` option.<br>
 I still want to use my excluded.txt file so I include that in the options.<br>
 The same with the logfile.<br>
 But this time I have learned my lesson about using the `-y` option so I remove that.
@@ -356,12 +356,12 @@ total size is 1.60G  speedup is 45.26
 Everything seems ok, not that many files that needed to be updated in this case, mostly logs and stuff.<br>
 If I want more information I can ofc read the added entries in shrink-backup.log.
 
-Now, lets go Bob Ross mode and _do something crazy with this_. Lets write the image to a usb stick, Raspberry pi os should be able to boot from a usb out of the box, but can I use an img file I created with the script to do it?<br>
-I have a 128G [114.5GiB] SanDisk 3.2Gen1 stick, Lets try!<br>
-Writing to it took a few seconds.
+Now, lets go Bob Ross mode and _do something crazy with this_. Lets write the image to a usb stick, Raspberry pi os should be able to boot from a usb out of the box if you have a rpi4 at least, otherwise you might need to do some changes.<br>
+But can I use an img file I created with the script to do it?<br>
+I have a 128G [114.5GiB] SanDisk 3.2Gen1 stick, Lets try!
 
 I remove the sd-card and plug in the usb-stick.<br>
-After powering on the rpi I have to wait for the rpi to switch from sd-card to usb and do the resizing thing, but after a minute or so i can ssh into it.
+After powering on the rpi I have to wait for it to switch from sd-card to usb and do the resizing thing, but after a minute or so i can ssh into it.
 ```
 $ lsblk
 NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
@@ -382,11 +382,11 @@ tmpfs           782M     0  782M   0% /run/user/1000
 
 We can see that the full size of the usb-stick is being used.
 
-Now lets go even more crazy and try out the `-d` tag to make the backup from sda instead, since we no longer have a mmcblk0 (witch is the path it will use if not set specifically).<br>
+Now lets go even more crazy and try out the `-d` tag to make the backup from `sda` instead, since we no longer have a `mmcblk0` (witch is the path it will use if not set specifically with `-d`).<br>
 This time I will use the `-a` tag to let resize2fs calculate an appropriate size instead of manually adding the 2GB.<br>
 Still using the log and exclude.txt
 ```
-$ sudo ./bin/shrink-backup -atl /mnt/backup/rpi4b8gb/rpi.img
+$ sudo ./bin/shrink-backup -atld /dev/sda /mnt/backup/rpi4b8gb/rpi.img
 ## Debugging selected, writing to /home/bedna/bin/shrink-backup.log
 dumpe2fs 1.46.2 (28-Feb-2021)
 resize2fs 1.46.2 (28-Feb-2021)
@@ -448,5 +448,5 @@ tmpfs           5.0M  4.0K  5.0M   1% /run/lock
 tmpfs           782M     0  782M   0% /run/user/1000
 ```
 
-And rember:<br>
+Rember:<br>
 _A backup is not really a backup until you have restored from it_
