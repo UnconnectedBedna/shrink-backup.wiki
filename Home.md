@@ -2,6 +2,9 @@
 
 ## Example of how to use the `-d` option to create backups.
 
+**This is experimental, it might work for you, it might not. Only way for you to find out is to try**<br>
+If you do and find bugs, please leave a [bug report](https://github.com/UnconnectedBedna/shrink-backup/issues)
+
 First, lets create a backup of a Raspberry pi os 64bit lite running on a Raspberry pi 4b 8GB.
 
 ```
