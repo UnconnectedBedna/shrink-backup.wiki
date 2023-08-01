@@ -5,7 +5,7 @@
 **This is experimental, it might work for you, it might not. Only way for you to find out is to try**<br>
 If you do and find bugs, please leave a [bug report](https://github.com/UnconnectedBedna/shrink-backup/issues)
 
-# Initial backup
+### Initial backup
 
 First, lets create a backup of a Raspberry pi os 64bit lite running on a Raspberry pi 4b 8GB.
 
@@ -81,7 +81,7 @@ $ pwd
 $ sudo ./bin/shrink-backup -tyl /mnt/backup/rpi4b8gb/rpi.img 2048
 ```
 
-# Confirming the backup status
+### Confirming the backup status
 
 I can see that the backup is done:
 ```
@@ -299,7 +299,7 @@ The script copied the whole boot partition plus a tiny bit more, very good.
 ```
 Auto expansion seems to work witch is great news, so I don't have to use `raspi-config` to expand the filesystem after a restore with this image.
 
-# Writing the image to a device
+### Restoring the img to a device
 
 I use my favorite tool to "burn" the img to another sd-card and insert that card into the raspberry pi and boot to make sure that it actually works correctly. Writing it to the sd-card took about 5 mins because of the small size. The new sd-card is also smaller, only 7.4G, but this should be no issue since the img file is only 3.9G.
 
@@ -340,7 +340,7 @@ I still want to use my excluded.txt file so I include that in the options.<br>
 The same with the logfile.<br>
 But this time I have learned my lesson about using the `-y` option so I remove that.
 
-# Updating the image
+### Updating the image
 
 ```
 $ sudo ./bin/shrink-backup -Utl /mnt/backup/rpi4b8gb/rpi.img
@@ -367,7 +367,7 @@ total size is 1.60G  speedup is 45.26
 Everything seems ok, not that many files that needed to be updated in this case, mostly logs and stuff.<br>
 If I want more information I can ofc read the added entries in shrink-backup.log.
 
-# Writing to and booting from usb-stick (`/dev/sda`)
+### Writing to and booting from usb-stick (`/dev/sda`)
 
 Now, lets go Bob Ross mode and _do something crazy with this_. Lets write the image to a usb stick, Raspberry pi os should be able to boot from a usb out of the box if you have a rpi4 at least, otherwise you might need to do some changes.<br>
 But can I use an img file I created with the script to do it?<br>
@@ -395,7 +395,7 @@ tmpfs           782M     0  782M   0% /run/user/1000
 
 We can see that the full size of the usb-stick is being used.
 
-# Using `/dev/sda` as device path for backup
+### Using `/dev/sda` as device path for backup
 
 Now lets go even more crazy and try out the `-d` tag to make the backup from `sda` instead, since we no longer have a `mmcblk0` (witch is the path it will use if not set specifically with `-d`).<br>
 This time I will use the `-a` tag to let resize2fs calculate an appropriate size instead of manually adding the 2GB.<br>
