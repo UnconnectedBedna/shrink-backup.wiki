@@ -1,9 +1,10 @@
 # Welcome to the shrink-backup wiki!
 
-## Example of how to use the `-d` option to create backups.
+## Example of how to use shrink-backup.
 
-**This is experimental, it might work for you, it might not. Only way for you to find out is to try**<br>
-If you do and find bugs, please leave a [bug report](https://github.com/UnconnectedBedna/shrink-backup/issues)
+**As a rule of thumb in the realm of backups, always keep multiple backups. You do NOT want to end up in a situation where your ONLY restore point is a broken img file!**
+
+If you find bugs, please leave a [bug report](https://github.com/UnconnectedBedna/shrink-backup/issues)
 
 ### Initial backup
 
@@ -26,11 +27,11 @@ I have a network share mounted at `/mnt/backup` with a directory called `rpi4b8g
 I suspect I will make some installs on the system and I prefer to keep my cache files after updates so the size of my used files will increase. Therefore I add 2GB of space, ie 2048MB.<br>
 If I wanted to let the script decide a good size for the img file I would use the `-a` option.
 
-I also want to exclude a directory I have in my home, so I opt to use the exclude.txt to add that directory by using the `-t` option. Since I make use of the exclude.txt file the script will disable default exclude paths so I have to make sure I exclude everything unnecessary.<br>
+I also want to exclude a directory I have in my home, so I opt to use `exclude.txt` to add that directory by using the `-t` option. Since I make use of the `exclude.txt` file the script will disable default exclude paths so I have to make sure I exclude everything unnecessary.<br>
 Then I have yet another directory, but this one I want to be created, but the contents should be excluded.
 
-I create the `exclude.txt` file inside the same directory as I have the script, in my case `/home/bedna/bin`<br>
-But absolutely first we take a look at the system we are backing up with lsblk (we notice the sd-card is 14.6GB) and then making sure the script is executable.
+I create the `exclude.txt` file inside the same directory as I have the script, in my case `/home/USERNAME/bin`, direct paths is preferable over `~/bin`.<br>
+But absolutely first we take a look at the system we are backing up with `lsblk` (I notice the sd-card is 14.6GB) and then make sure the script is executable.
 ```
 $ lsblk
 NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
@@ -39,19 +40,19 @@ mmcblk0     179:0    0 14.6G  0 disk
 └─mmcblk0p2 179:2    0 14.3G  0 part /
 
 $ pwd
-/home/bedna
+/home/USERNAME
 
 $ ls -l
-drwxr-xr-x 2 bedna bedna 4096 Jul 28 22:23 bin
-drwxr-xr-x 2 bedna bedna 4096 Jul 31 20:59 excluded_directory
-drwxr-xr-x 2 bedna bedna 4096 Jul 31 21:14 excluded_directory_files
+drwxr-xr-x 2 USERNAME USERNAME 4096 Jul 28 22:23 bin
+drwxr-xr-x 2 USERNAME USERNAME 4096 Jul 31 20:59 excluded_directory
+drwxr-xr-x 2 USERNAME USERNAME 4096 Jul 31 21:14 excluded_directory_files
 
 $ ls -l bin/
--rw-r--r-- 1 bedna bedna 37053 Jul 31 21:11 shrink-backup
+-rw-r--r-- 1 USERNAME USERNAME 37053 Jul 31 21:11 shrink-backup
 
 $ chmod u+x bin/shrink-backup
 $ ls -l bin/
--rwxr--r-- 1 bedna bedna 37053 Jul 31 21:11 shrink-backup
+-rwxr--r-- 1 USERNAME USERNAME 37053 Jul 31 21:11 shrink-backup
 
 $ nano bin/exclude.txt
 /lost+found
@@ -63,12 +64,12 @@ $ nano bin/exclude.txt
 /mnt/*
 /media/*
 /var/swap
-/home/bedna/excluded_directory
-/home/bedna/excluded_directory_files/*
+/home/USERNAME/excluded_directory
+/home/USERNAME/excluded_directory_files/*
 
 $ ls -l bin/
--rw-r--r-- 1 bedna bedna   166 Jul 31 21:16 exclude.txt
--rwxr--r-- 1 bedna bedna 37053 Jul 31 21:11 shrink-backup
+-rw-r--r-- 1 USERNAME USERNAME   166 Jul 31 21:16 exclude.txt
+-rwxr--r-- 1 USERNAME USERNAME 37053 Jul 31 21:11 shrink-backup
 ```
 
 I want to read what is happening in more detail afterwards, because, why not? So I include the `-l` option that will create a log file inside the bin directory (the same directory as I have the script in).<br>
@@ -76,7 +77,7 @@ But I do NOT want to be bothered by silly questions like "are you sure you want 
 
 ```
 $ pwd
-/home/bedna
+/home/USERNAME
 
 $ sudo ./bin/shrink-backup -tyl /mnt/backup/rpi4b8gb/rpi.img 2048
 ```
@@ -94,14 +95,14 @@ I can see that the backup is done:
 ## Elapsed time: 02.50
 ```
 
-We can check on the img file and see so everything looks correct.
+We can check on the img file to make sure everything looks correct.
 
 ```
 $ ls -lh /mnt/backup/rpi4b8gb/
 -rw-r--r-- 1 root root 3.9G Jul 31 21:28 rpi.img
 ```
 
-Looks good. WAY smaller than the actual size of the sd-card with is 14.6GB<br>
+Looks good. WAY smaller than the actual size of the sd-card witch is 14.6GB<br>
 But I want to see more in detail what happened, there was a lot of text passing on my screen!!
 
 <details>
@@ -268,7 +269,6 @@ rootfs: ***** FILE SYSTEM WAS MODIFIED *****
 2023-07-31 21:28:46 [DEBUG] - Exiting script
 ##############################################################################
 ```
-
 </details>
 
 There is a LOT of info in there, but to point out a few things:
@@ -282,7 +282,7 @@ The script correctly identifies the boot partition, that is good.
 2023-07-31 21:25:57 [WARNING] - -y selected by user. prompts are disabled
 2023-07-31 21:26:03 [DEBUG] - Removing /mnt/backup/rpi4b8gb/rpi.img
 ```
-Ooops, there was apparently a file there already, but since I selected not to be disturbed by silly questions about that it removed the file without asking me. Oh well, hope there was nothing important in that img file.<br>
+Ooops, there was apparently a file there already. But since I selected not to be disturbed by silly questions, it over wrote the file without asking me. Oh well, hope there was nothing important in that img file.<br>
 **ALWAYS BE CAREFUL WHEN USING `-y` OPTION!!!**
 
 ```
@@ -297,14 +297,13 @@ The script copied the whole boot partition plus a tiny bit more, very good.
 2023-07-31 21:28:35 [DEBUG] - Creating /tmp/shrink_img-9EQhdKpjf1/expand-fs.sh executable: chmod +x /tmp/shrink_img-9EQhdKpjf1/expand-fs.sh
 2023-07-31 21:28:35 [INFO] - Raspberry pi filesystem autoresizing at boot
 ```
-Auto expansion seems to work witch is great news, so I don't have to use `raspi-config` to expand the filesystem after a restore with this image.
+Auto expansion seems to work witch is great news, so I don't have to use `raspi-config` to expand the filesystem after restoring this image.
 
 ### Restoring the img to a device
 
-I use my favorite tool to "burn" the img to another sd-card and insert that card into the raspberry pi and boot to make sure that it actually works correctly. Writing it to the sd-card took about 5 mins because of the small size. The new sd-card is also smaller, only 7.4G, but this should be no issue since the img file is only 3.9G.
+I use my favorite tool to "burn" the img to another sd-card, insert that card into the raspberry pi and boot it up to make sure that everything actually works correctly. Writing it to the sd-card took about 5 mins thanks to the small size. The new sd-card is also smaller, only 7.4G, but this should be no issue since the img file is only 3.9G.
 
-If you have a screen attached to the rpi you will se a splash saying it is rebooting after resizing the filesystem.<br>
-After reboot I am presented with a login prompt so I connect to it via ssh again to make sure everything is as it should.
+After the automatic reboot, I am presented with a login prompt. I connect to it via ssh again to make sure everything is as it should.
 
 ```
 $ lsblk
@@ -324,31 +323,31 @@ tmpfs           5.0M  4.0K  5.0M   1% /run/lock
 tmpfs           782M     0  782M   0% /run/user/1000
 ```
 
-We can also see that the directories/files we excluded in exclude.txt is not there, or at least an empty directory like we requested.
+We can also see that the directories/files we excluded in `exclude.txt` are not there, or at least an empty directory like we requested.
 
 ```
 $ ls -l
-drwxr-xr-x 2 bedna bedna 4096 Jul 31 21:25 bin
-drwxr-xr-x 2 bedna bedna 4096 Jul 31 21:14 excluded_directory_files
+drwxr-xr-x 2 USERNAME USERNAME 4096 Jul 31 21:25 bin
+drwxr-xr-x 2 USERNAME USERNAME 4096 Jul 31 21:14 excluded_directory_files
 
 $ ls -l excluded_directory_files/
 total 0
 ```
 
-Everything seems to be ok, so I do some changes on the os so I want to do an update of my img. I achieve this by using the `-U` option.<br>
-I still want to use my excluded.txt file so I include that in the options.<br>
-The same with the logfile.<br>
+Everything seems to be ok, so I do some changes on the os and now want to do an update of my img. I achieve this by using the `-U` option.<br>
+I still want to use my `excluded.txt` file so I include `-t` in the options.<br>
+Same with the logfile, `-l`.<br>
 But this time I have learned my lesson about using the `-y` option so I remove that.
 
 ### Updating the image
 
 ```
 $ sudo ./bin/shrink-backup -Utl /mnt/backup/rpi4b8gb/rpi.img
-## Debugging selected, writing to /home/bedna/bin/shrink-backup.log
+## Debugging selected, writing to /home/USERNAME/bin/shrink-backup.log
 ## Updating /mnt/backup/rpi4b8gb/rpi.img
 Do you want to continue? [y/n] 
 ```
-Sure, lets update the file so I press y.
+Sure, lets update the file so I press `y`.
 
 ```
 sent 35.44M bytes  received 5.32K bytes  3.38M bytes/sec
@@ -364,17 +363,18 @@ total size is 1.60G  speedup is 45.26
 ## Done.
 ## Elapsed time: 00.51
 ```
-Everything seems ok, not that many files that needed to be updated in this case, mostly logs and stuff.<br>
-If I want more information I can ofc read the added entries in shrink-backup.log.
+Everything seems ok. Not many files needed to be updated in this case, mostly logs and stuff.<br>
+If I want more information I can ofc read the added entries in `shrink-backup.log`.
 
 ### Writing to and booting from usb-stick (`/dev/sda`)
 
-Now, lets go Bob Ross mode and _do something crazy with this_. Lets write the image to a usb stick, Raspberry pi os should be able to boot from a usb out of the box if you have a rpi4 at least, otherwise you might need to do some changes.<br>
+Now, lets go Bob Ross mode and _do something crazy with this_. Lets write the image to a usb stick, Raspberry pi os should be able to boot from a usb out of the box if you have a rpi4 at least (make sure you remove the sd-card from the rpi), otherwise you might need to do some changes.<br>
 But can I use an img file I created with the script to do it?<br>
 I have a 128G [114.5GiB] SanDisk 3.2Gen1 stick, Lets try!
 
-I remove the sd-card and plug in the usb-stick.<br>
-After powering on the rpi I have to wait for it to switch from sd-card to usb and do the resizing thing, but after a minute or so i can ssh into it.
+First I "burn" the image to the usb-stick.<br>
+I remove the sd-card, plug in the usb-stick and boot up the rpi.<br>
+After powering on the rpi I have to wait for it to switch from sd-card to usb and do the resizing thing, but after a minute or so I can ssh into it.
 ```
 $ lsblk
 NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT
@@ -397,12 +397,13 @@ We can see that the full size of the usb-stick is being used.
 
 ### Using `/dev/sda` as device path for backup
 
-Now lets go even more crazy and try out the `-d` tag to make the backup from `sda` instead, since we no longer have a `mmcblk0` (witch is the path it will use if not set specifically with `-d`).<br>
+Making a backup from another device than `mmcblk` does not require anything extra from you. shrink-backup will look where `root` resides and back up that device. If a separate `boot` partition exists (like on rpi), it **MUST be on the same device as `root`!**<br>
+The location `boot` is mounted does not matter, shrink-backup will scan `fstab` to make sure the correct path is used.<br>
 This time I will use the `-a` tag to let resize2fs calculate an appropriate size instead of manually adding the 2GB.<br>
-Still using the log and exclude.txt
+Still using the log and `exclude.txt`.
 ```
-$ sudo ./bin/shrink-backup -atld /dev/sda /mnt/backup/rpi4b8gb/rpi.img
-## Debugging selected, writing to /home/bedna/bin/shrink-backup.log
+$ sudo ./bin/shrink-backup -atl /mnt/backup/rpi4b8gb/rpi.img
+## Debugging selected, writing to /home/USERNAME/bin/shrink-backup.log
 dumpe2fs 1.46.2 (28-Feb-2021)
 resize2fs 1.46.2 (28-Feb-2021)
 
@@ -421,7 +422,7 @@ FILE ALREADY EXISTS!!!
 Do you want to overwrite? [y/n] 
 ```
 
-This time I get prompted about the already existing img file, but I'm ok with overwriting it this time so I press y to confirm.
+This time I get prompted about the already existing img file, but I'm ok with overwriting it this time, so I press `y` to confirm.
 
 When done I write the img file to an sd-card and plug it into the rpi.
 
