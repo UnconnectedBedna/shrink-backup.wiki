@@ -6,6 +6,8 @@
 
 If you find bugs, please leave a [bug report](https://github.com/UnconnectedBedna/shrink-backup/issues)
 
+<hr>
+
 ### Initial backup
 
 First, lets create a backup of a Raspberry pi os 64bit lite running on a Raspberry pi 4b 8GB.
@@ -81,6 +83,8 @@ $ pwd
 
 $ sudo ./bin/shrink-backup -tyl /mnt/backup/rpi4b8gb/rpi.img 2048
 ```
+
+<hr>
 
 ### Confirming the backup status
 
@@ -299,6 +303,8 @@ The script copied the whole boot partition plus a tiny bit more, very good.
 ```
 Auto expansion seems to work witch is great news, so I don't have to use `raspi-config` to expand the filesystem after restoring this image.
 
+<hr>
+
 ### Restoring the img to a device
 
 I use my favorite tool to "burn" the img to another sd-card, insert that card into the raspberry pi and boot it up to make sure that everything actually works correctly. Writing it to the sd-card took about 5 mins thanks to the small size. The new sd-card is also smaller, only 7.4G, but this should be no issue since the img file is only 3.9G.
@@ -339,6 +345,8 @@ I still want to use my `excluded.txt` file so I include `-t` in the options.<br>
 Same with the logfile, `-l`.<br>
 But this time I have learned my lesson about using the `-y` option so I remove that.
 
+<hr>
+
 ### Updating the image
 
 ```
@@ -365,6 +373,8 @@ total size is 1.60G  speedup is 45.26
 ```
 Everything seems ok. Not many files needed to be updated in this case, mostly logs and stuff.<br>
 If I want more information I can ofc read the added entries in `shrink-backup.log`.
+
+<hr>
 
 ### Writing to and booting from usb-stick (`/dev/sda`)
 
@@ -394,6 +404,8 @@ tmpfs           782M     0  782M   0% /run/user/1000
 ```
 
 We can see that the full size of the usb-stick is being used.
+
+<hr>
 
 ### Using `/dev/sda` as device path for backup
 
@@ -463,6 +475,8 @@ tmpfs           5.0M  4.0K  5.0M   1% /run/lock
 /dev/sda1       255M   31M  225M  13% /boot
 tmpfs           782M     0  782M   0% /run/user/1000
 ```
+
+<hr>
 
 Rember:<br>
 _A backup is not really a backup until you have restored from it_
