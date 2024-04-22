@@ -1,12 +1,8 @@
-# Welcome to the shrink-backup wiki!
+**Shrink-backup is a very fast utility for backing up your SBC:s into minimal bootable img files for easy restore with autoexpansion at boot.**<br>
+As a rule of thumb in the realm of backups, always keep multiple backups. You do NOT want to end up in a situation where your ONLY restore point is a broken img file!<br>
+If you find bugs, please submit a [bug report](https://github.com/UnconnectedBedna/shrink-backup/issues)
 
 ## Example of how to use shrink-backup.
-
-**As a rule of thumb in the realm of backups, always keep multiple backups. You do NOT want to end up in a situation where your ONLY restore point is a broken img file!**
-
-If you find bugs, please leave a [bug report](https://github.com/UnconnectedBedna/shrink-backup/issues)
-
-<hr>
 
 ### Initial backup
 
@@ -478,5 +474,4 @@ tmpfs           782M     0  782M   0% /run/user/1000
 
 <hr>
 
-Rember:<br>
-_A backup is not really a backup until you have restored from it_
+Rember: _A backup is not really a backup until you have restored from it_
