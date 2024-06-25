@@ -1,9 +1,3 @@
-**Shrink-backup is a very fast utility for backing up your SBC:s into minimal bootable img files for easy restore with autoexpansion at boot.**<br>
-As a rule of thumb in the realm of backups, always keep multiple backups. You do NOT want to end up in a situation where your ONLY restore point is a broken img file!<br>
-If you find bugs, please submit a [bug report](https://github.com/UnconnectedBedna/shrink-backup/issues)
-
-## Example of how to use shrink-backup.
-
 ### Initial backup
 
 First, lets create a backup of a Raspberry pi os 64bit lite running on a Raspberry pi 4b 8GB.
