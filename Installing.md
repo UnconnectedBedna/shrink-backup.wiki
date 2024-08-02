@@ -2,4 +2,6 @@
 
 ## wget
 
+## curl
+
 ## nano
