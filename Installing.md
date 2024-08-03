@@ -1,7 +1,30 @@
 ## git
+```
+git clone https://github.com/UnconnectedBedna/shrink-backup
+```
+A directory called shrink-backup will be created containing required files.
+
+To make the script executable:
+```
+cd shrink-backup
+chmod +x shrink-backup
+```
+
+### Update
+While in the directory where the script is located, type:<br>
+```
+git pull
+```
+<hr>
 
 ## wget
+`wget https://raw.githubusercontent.com/UnconnectedBedna/shrink-backup/main/shrink-backup -O shrink-backup`
+Be aware that only the script file will be downloaded. It will work just fine, but if not using default exclude directories, the config file will have to be created manually. Please see: [`-t` (exclude.txt)](https://github.com/UnconnectedBedna/shrink-backup?tab=readme-ov-file#-t-excludetxt)
+
+To make the script executable:
+```
+cd shrink-backup
+chmod +x shrink-backup
+```
 
 ## curl
-
-## nano
