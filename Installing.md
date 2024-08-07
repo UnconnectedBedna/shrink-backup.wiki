@@ -1,3 +1,5 @@
+There are multiple ways to acquire the script. The recommended method is using git.
+
 ## git
 **To download/clone the script/repo:**
 ```
