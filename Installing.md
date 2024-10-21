@@ -16,12 +16,6 @@ git clone https://github.com/UnconnectedBedna/shrink-backup
 ```
 A directory called shrink-backup will be created containing required files.
 
-**To make the script executable:**
-```
-cd shrink-backup
-chmod +x shrink-backup
-```
-
 ### Update
 While in the directory where the script is located, type:<br>
 ```
