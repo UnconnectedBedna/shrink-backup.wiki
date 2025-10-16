@@ -1,11 +1,5 @@
-**There are multiple ways to acquire the script.**<br>
+There are multiple ways to acquire the script.<br>
 **The recommended method is using git.**
-
-<hr>
-
-## release file
-Check the [release page](https://github.com/UnconnectedBedna/shrink-backup/releases) and download the tar.gz file from desired release.<br>
-Extract the files in desired location and run script.
 
 <hr>
 
@@ -37,16 +31,24 @@ git checkout main
 
 <hr>
 
+## release file
+Check the [release page](https://github.com/UnconnectedBedna/shrink-backup/releases) and download the tar.gz file from desired release.<br>
+Extract the files in desired location and run script.
+
+<hr>
+
 ## wget
 ```
 wget https://raw.githubusercontent.com/UnconnectedBedna/shrink-backup/main/shrink-backup -O shrink-backup
 ```
-Be aware that only the script file will be downloaded. It will work just fine, but if not using default exclude directories, the config file will have to be created manually. Please see: [`-t` (exclude.txt)](https://github.com/UnconnectedBedna/shrink-backup?tab=readme-ov-file#-t-excludetxt)
+Be aware that only the script file will be downloaded. It will work just fine, but if not using default exclude directories (using option `-t`), the config file (exclude.txt) will have to be created manually. Please see: [`-t` (exclude.txt)](https://github.com/UnconnectedBedna/shrink-backup?tab=readme-ov-file#-t-excludetxt)
 
 **To make the script executable:**
 ```
 chmod +x shrink-backup
 ```
+
+**To update, re-run the `wget` line and overwrite the old version of shrink-backup.**
 
 <hr>
 
