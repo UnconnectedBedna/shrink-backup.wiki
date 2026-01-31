@@ -48,7 +48,7 @@ Be aware that only the script file will be downloaded. It will work just fine, b
 chmod +x shrink-backup
 ```
 
-**To update, re-run the `wget` line and overwrite the old version of shrink-backup.**
+**To update, re-run the `wget` line to overwrite the old version of shrink-backup.**
 
 <hr>
 
@@ -56,7 +56,7 @@ chmod +x shrink-backup
 Special thanks to [framps](https://github.com/framps)
 
 As always, when running scripts directly from the internet, make sure you know the [code](https://github.com/UnconnectedBedna/shrink-backup/blob/install/installer.sh) is safe, ESPECIALLY when used in combination with sudo.  
-The script is located in it's [own branch](https://github.com/UnconnectedBedna/shrink-backup/tree/install) of this repo.
+The install script is located in its [own branch](https://github.com/UnconnectedBedna/shrink-backup/tree/install) of this repo.
 
 **Install with:**
 ```
