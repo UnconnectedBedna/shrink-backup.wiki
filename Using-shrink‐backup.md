@@ -1,3 +1,17 @@
+### Quickstart (TLDR)
+
+**To create a backup, letting shrink-backup decide appropriate size**
+```
+sudo /path/to/shrink-backup -a /path/to/backup.img
+```
+
+**To update the backup img**
+```
+sudo /path/to/shrink-backup -U /path/to/backup.img
+```
+
+For further information, keep reading...
+
 ### Initial backup
 
 First, lets create a backup of a Raspberry pi os 64bit lite running on a Raspberry pi 4b 8GB.
