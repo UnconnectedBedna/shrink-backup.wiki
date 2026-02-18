@@ -1,4 +1,4 @@
-### Quickstart (TLDR)
+### Quick start (TLDR)
 
 **To create a backup, letting shrink-backup decide appropriate size:**
 ```
