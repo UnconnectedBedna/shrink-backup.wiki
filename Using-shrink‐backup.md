@@ -1,11 +1,11 @@
 ### Quickstart (TLDR)
 
-**To create a backup, letting shrink-backup decide appropriate size**
+**To create a backup, letting shrink-backup decide appropriate size:**
 ```
 sudo /path/to/shrink-backup -a /path/to/backup.img
 ```
 
-**To update the backup img**
+**To update the backup img:**
 ```
 sudo /path/to/shrink-backup -U /path/to/backup.img
 ```
@@ -30,14 +30,14 @@ BUG_REPORT_URL="https://bugs.debian.org/"
 ```
 
 I have a network share mounted at `/mnt/backup` with a directory called `rpi4b8gb` so there is where I will put the img file.<br>
-I suspect I will make some installs on the system and I prefer to keep my cache files after updates so the size of my used files will increase. Therefore I add 2GB of space, ie 2048MB.<br>
+I suspect I will make some installs on the system and I prefer to keep my cache files after updates so the size of my used files will increase. Therefore I add 2GiB of space, ie 2048MB.<br>
 If I wanted to let the script decide a good size for the img file I would use the `-a` option.
 
-I also want to exclude a directory I have in my home, so I opt to use `exclude.txt` to add that directory by using the `-t` option. Since I make use of the `exclude.txt` file the script will disable default exclude paths so I have to make sure I exclude everything unnecessary.<br>
+I also want to exclude a directory I have in my home, so I opt to use `exclude.txt` to add that directory by using the `-t` option. Since I make use of the `exclude.txt` file the script will disable default exclude paths, so I have to make sure I exclude everything unnecessary.<br>
 Then I have yet another directory, but this one I want to be created, but the contents should be excluded.
 
-I create the `exclude.txt` file inside the same directory as I have the script, in my case `/home/USERNAME/bin`, direct paths is preferable over `~/bin`.<br>
-But absolutely first we take a look at the system we are backing up with `lsblk` (I notice the sd-card is 14.6GB) and then make sure the script is executable.
+I edit the `exclude.txt` file inside the same directory as I have the script, in my case `/home/USERNAME/bin`, direct path is preferable over `~/bin`.<br>
+But before anything, we take a look at the system we are backing up with `lsblk` (I notice the sd-card is 14.6GB) and then make sure the script is executable.
 ```
 $ lsblk
 NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
@@ -96,7 +96,7 @@ I can see that the backup is done:
 ```
 ## Backup done.
 ## Autoexpand filesystem at boot: true
-## /mnt/backup/rpi4b8gb/rpi.img is 3.9G with 2048MB extra space included.
+## /mnt/backup/rpi4b8gb/rpi.img is 3.9G with 2048MiB extra space included.
 ## Exiting and cleaning up...
 ## Please stand by...
 ## Done.
